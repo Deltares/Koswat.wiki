@@ -75,28 +75,28 @@ Most of these steps can be followed in the [official vscode documentation](https
 1. Checkout in a local directory the koswat repository, for instance `D:\repos\koswat`.
 2. Start the docker desktop engine.
 3. Start VSCode (as `admin` if possible) and open the `D:\repos\koswat` directory.
-  - This will be our `workspace` now.
+    - This will be our `workspace` now.
 4. Press `F1` a command line will appear.
-  - Select `Dev Containers: Reopen in Container`, `Rebuild and Reopen in Container` might work as well.
-  - The container will star to set up, this might take a few minutes.
+    - Select `Dev Containers: Reopen in Container`, `Rebuild and Reopen in Container` might work as well.
+    - The container will star to set up, this might take a few minutes.
 5. VSCode should be now reopened in a container.
-  - You will see in the top of VSCode something similar to: `app[Dev Container: koswat_dev_container @ desktop-linux]`
-  - On the explorer you should see the entire, unmodified, checkout.
-  - Verify the test explorer discovers all the available tests for Koswat.
-    - Try running and debugging them as well.
-  - Verify both "Git" extension and the "terminal" (`bash`) allow you to commit and push changes.
-    - Before pushing any changes **ensure** everything is sync (you should not have changes relative to the checkout at this point).
+    - You will see in the top of VSCode something similar to: `app[Dev Container: koswat_dev_container @ desktop-linux]`
+    - On the explorer you should see the entire, unmodified, checkout.
+    - Verify the test explorer discovers all the available tests for Koswat.
+      - Try running and debugging them as well.
+    - Verify both "Git" extension and the "terminal" (`bash`) allow you to commit and push changes.
+      - Before pushing any changes **ensure** everything is sync (you should not have changes relative to the checkout at this point).
 
 ### Using codespaces
 
 Codespaces is a GitHub supported feature to develop using the repository's configuration at `.devcontainer`. More information can be read in the official [Developing in a codespace - GitHub documentation](https://docs.github.com/en/codespaces/developing-in-a-codespace/developing-in-a-codespace). You can access to it either by:
 
 - [Koswat's codespace quickstart link](https://codespaces.new/Deltares/Koswat?quickstart=1),
-- Manually setting up a codespace via the "Code" dropdown.
 
-|![koswat_codespaces](https://github.com/user-attachments/assets/03dd84b2-15bc-4793-bd8d-ae63dc1f785a)|
-|-|
-|Codespaces dropdown|
+- Manually setting up a codespace via the "Code" dropdown.
+    |![koswat_codespaces](https://github.com/user-attachments/assets/03dd84b2-15bc-4793-bd8d-ae63dc1f785a)|
+    |-|
+    | Codespaces dropdown screenshot|
 
 
 
