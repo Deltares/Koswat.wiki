@@ -3,9 +3,12 @@
 
 In order to contribute to the code you will most likely have to set up your own local development environment. To achieve this we bid two options:
 
-- [With a python distribution](#using-a-python-distribution)
-- [With a conda distribution](#using-a-conda-distribution)
-- **(Preferred)** [With a .devcontainer](#using-docker-devcontainer)
+- [Using a python distribution](#using-a-python-distribution)
+- [Using a conda distribution](#using-a-conda-distribution)
+- **(Preferred)** [Using a .devcontainer](#using-docker-devcontainer)
+  - [Using Docker](#using-docker)
+  - [Using VSCode](#using-vscode-docker-extension)
+  - [Using codespaces](#using-codespaces)
 
 ## Using a python distribution
 
@@ -60,9 +63,9 @@ If you cannot use the [.devcontainer](#using-docker-.devcontainer) it is still p
 
 Our `.devcontainer` provides a quick way to set up your development environment. You can use it in two ways:
 
-- [With Docker](#using-docker)
-- [With VSCode](#using-vscode-docker-extension)
-- [With codespaces](#using-codespaces)
+- [Using Docker](#using-docker)
+- [Using VSCode](#using-vscode-docker-extension)
+- [Using codespaces](#using-codespaces)
 
 Please contact any of our maintainers if either of the options do not work as expected.
 
