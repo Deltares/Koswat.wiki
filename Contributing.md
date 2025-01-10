@@ -44,7 +44,7 @@ If you cannot use the [.devcontainer](#using-docker-.devcontainer) it is still p
 Our `.devcontainer` provides a quick way to set up your development environment. You can use it in two ways:
 
 - [With VSCode](#using-vscode-docker-extension)
-- [With codespaces)(#using-codespaces)
+- [With codespaces](#using-codespaces)
 
 Please contact any of our maintainers if either of the options do not work as expected.
 
