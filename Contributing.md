@@ -73,26 +73,25 @@ Please contact any of our maintainers if either of the options do not work as ex
 2. Run docker desktop in the background.
 
 3. Install the docker image in any of these ways:
-  1. Building and running the image yourself.
-    
-    ```cmd
-    docker build -t koswat_dev .devcontainer
-    ```
+    1. Building and running the image yourself.
+        ```cmd
+        docker build -t koswat_dev .devcontainer
+        ```
 
-  2. Pulling the pre-built image from `containers.deltares.nl/gfs-dev/koswat_dev:latest`.
-      ```cmd
-      docker pull containers.deltares.nl/gfs-dev/koswat_dev:latest
-      ```
+    2. Pulling the pre-built image from `containers.deltares.nl/gfs-dev/koswat_dev:latest`.
+        ```cmd
+        docker pull containers.deltares.nl/gfs-dev/koswat_dev:latest
+        ```
 
 4. Now you can simply run via command line: 
-  ```cmd
-  docker run -it -v {your_koswat_checkout_dir}:/usr/src/app -v koswat_docker_env:/usr/src/.env koswat_dev /bin/sh -c "poetry config virtualenvs.create false --local && poetry install"
-  ```
-  >`-v {your_koswat_checkout_dir}:/usr/src/app` will mount your koswat checkout directory into a local directory of the docker container.
-  
-  > `-v {koswat_docker_env:/usr/src/.env` will create a volume that will allow you to persist your conda environment throughout different docker terminals. You may skip this command if you only want a "one time" execution.
-  
-  >`-c "poetry config virtualenvs.create false --local && poetry install"` Installs the contents of `{your_koswat_checkout_dir}`, **it is required** to disable the virtual creation of environments from `poetry`.
+    ```cmd
+    docker run -it -v {your_koswat_checkout_dir}:/usr/src/app -v koswat_docker_env:/usr/src/.env koswat_dev /bin/sh -c "poetry config virtualenvs.create false --local && poetry install"
+    ```
+    >`-v {your_koswat_checkout_dir}:/usr/src/app` will mount your koswat checkout directory into a local directory of the docker container.
+    
+    > `-v {koswat_docker_env:/usr/src/.env` will create a volume that will allow you to persist your conda environment throughout different docker terminals. You may skip this command if you only want a "one time" execution.
+    
+    >`-c "poetry config virtualenvs.create false --local && poetry install"` Installs the contents of `{your_koswat_checkout_dir}`, **it is required** to disable the virtual creation of environments from `poetry`.
 
 
 ### Using VSCode docker extension
