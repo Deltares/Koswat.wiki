@@ -4,7 +4,7 @@
 In order to contribute to the code you will most likely have to set up your own local development environment. To achieve this we bid two options:
 
 - [Manually](#manually)
-- [With a .devcontainer](#using-docker-.devcontainer)
+- [With a .devcontainer](#using-docker-devcontainer)
 
 ## Manually
 
