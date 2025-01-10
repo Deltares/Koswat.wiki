@@ -1,52 +1,99 @@
 
-# Setting up the development environment
+# Setting up a development environment
 
 In order to contribute to the code you will most likely have to set up your own local development environment. To achieve this we bid two options:
 
-- [Manually](#manually)
-- [With a .devcontainer](#using-docker-devcontainer)
+- [With a python distribution](#using-a-python-distribution)
+- [With a conda distribution](#using-a-conda-distribution)
+- **(Preferred)** [With a .devcontainer](#using-docker-devcontainer)
 
-## Manually
+## Using a python distribution
 
-If you cannot use the [.devcontainer](#using-docker-.devcontainer) it is still possible to set up your development environment manually. This requires that your system has a python or `conda` distribution.
-
-> [!IMPORTANT] 
->In compliance with Deltares open-source policy it is required to use either [miniforge](https://github.com/conda-forge/miniforge) or [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) as they both have conda-forge as the default package channel. If you wish to use another conda distribution please make sure the default channel is set to conda-forge to avoid issues with Deltares open-source policy.
-
-### Steps
+[!warning] We recommend developing using a [conda environment](#using-a-conda-distribution) or a [.devcontainer](#using-docker-devcontainer), proceed at your own risk.
 
 1. Checkout the code from github in a directory of your choice. You can either do this by downloading the source zip or (better) using git, for instance:
     ```bash
-    cd C:\repos
+    cd D:\repos
     git clone https://github.com/Deltares/Koswat.git koswat
     ```
     > Note, the above steps are based on a Windows setup. If you are not familiar with Git we recommend using the [GitHub desktop tool](https://desktop.github.com/).
 
-2. Navigate to your Koswat repository and then install the koswat package with your preferred step:
+2. Navigate to your Koswat repository and then install the koswat package with `pypi`:
+    ```bash
+    cd D:\repos\koswat
+    pip install . -e
+    ```
+    > `-e` is the way to indicate the package is installed in "edit" mode.
 
-    1. With [Miniforge](https://conda-forge.org/miniforge/) (our recommendation):    
-        ```bash
-        cd C:\repos\koswat
-        conda env create -f .devcontainer\environment.yml
-        conda activate koswat_env
-        poetry install
-        ```
-    2. With `pypi`:
-        ```bash
-        cd C:\repos\koswat
-        pip install .
-        ```
-        > Note, this will not install `Poetry`, which is required to properly maintain the interdependencies of `Koswat` tool.
+    > Note, this will not install `Poetry`, which is required to properly maintain the interdependencies of `Koswat` tool.
 
+3. You should now be able to run and debug your woking copy of Koswat.
+
+## Using a conda distribution
+
+> [!IMPORTANT] 
+>In compliance with Deltares open-source policy it is required to use either [miniforge](https://github.com/conda-forge/miniforge) or [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) as they both have conda-forge as the default package channel. If you wish to use another conda distribution please make sure the default channel is set to conda-forge to avoid issues with Deltares open-source policy.
+
+If you cannot use the [.devcontainer](#using-docker-.devcontainer) it is still possible to set up your development environment manually. This requires that your system has a python or `conda` distribution. This section will cover how to set up the development environment using miniforge, check the [appendix](#appendix) on how to install or migrate it.
+
+### Steps
+
+1. Checkout the code as in [using a conda distribution step 1](#using-a-conda-distribution).
+
+2. Navigate to your Koswat repository and then install and activate the environment with `conda` :
+  ```bash
+  cd C:\repos\koswat
+  conda env create -f .devcontainer\environment.yml
+  conda activate koswat_env
+  poetry install
+  ```
+    > `-f` (--FILE) is the argument to define which file will be used to install the environment.
+
+    > You can use `-p` (--PREFIX) to define the name and location of the environment prefix.
+
+3. Install koswat now using `poetry` (you could also do it with `pypi` as [previously seen](#using-a-python-distribution)):
+  ```bash
+  poetry install
+  ```
 
 ## Using Docker .devcontainer
 
 Our `.devcontainer` provides a quick way to set up your development environment. You can use it in two ways:
 
+- [With Docker](#using-docker)
 - [With VSCode](#using-vscode-docker-extension)
 - [With codespaces](#using-codespaces)
 
 Please contact any of our maintainers if either of the options do not work as expected.
+
+### Using docker
+
+1. Download, install and configure [docker desktop]([https://www.docker.com/products/docker-desktop/).
+
+2. Run docker desktop in the background.
+
+3. Install the docker image in any of these ways:
+  1. Building and running the image yourself.
+    
+    ```cmd
+    docker build -t koswat_dev .devcontainer
+    ```
+
+  2. Pulling the pre-built image from `containers.deltares.nl/gfs-dev/koswat_dev:latest`.
+      ```cmd
+      docker pull containers.deltares.nl/gfs-dev/koswat_dev:latest
+      ```
+
+4. Now you can simply run via command line: 
+  ```cmd
+  docker run -it -v {your_koswat_checkout_dir}:/usr/src/app -v koswat_docker_env:/usr/src/.env koswat_dev /bin/sh -c "poetry config virtualenvs.create false --local && poetry install"
+  ```
+  >`-v {your_koswat_checkout_dir}:/usr/src/app` will mount your koswat checkout directory into a local directory of the docker container.
+  
+  > `-v {koswat_docker_env:/usr/src/.env` will create a volume that will allow you to persist your conda environment throughout different docker terminals. You may skip this command if you only want a "one time" execution.
+  
+  >`-c "poetry config virtualenvs.create false --local && poetry install"` Installs the contents of `{your_koswat_checkout_dir}`, **it is required** to disable the virtual creation of environments from `poetry`.
+
 
 ### Using VSCode docker extension
 
@@ -99,5 +146,40 @@ Codespaces is a GitHub supported feature to develop using the repository's confi
     | Codespaces dropdown screenshot|
 
 
+# Appendix
 
 
+## Install miniforge
+
+Installation steps for miniforge (for Windows) if no `conda` or `miniforge` distribution is installed:
+1. Uninstall / remove everything related to your previous `conda` distribution (if you only installed the cli removing the directory should suffice).
+    - Delete the related entries from the Environment (PATH) variables.
+2. Download and install miniforge you using the windows installer from their [latest release](https://github.com/conda-forge/miniforge/releases/latest). 
+    - The `.exe` you are looking for should be something like `Miniforge3-Windows-x86_64.exe`.
+    - Simply run the .exe once downloaded.
+    - It is recommended to install it directly under `C:\miniforge`.
+3. Update the `PATH` environment variables to include: `C:\miniforge` and `C:\miniforge3\condabin`.
+    - Restart your system for ensuring everything works fine.
+
+
+## Migrate miniforge
+
+1. Remove the current environment, to avoid conflicts or not having the required dependencies (as the requested python version) we suggest to completely remove your environment. Aside from manually deleting the directory where the environment is located, you can do this [via command line](https://docs.conda.io/projects/conda/en/latest/commands/env/remove.html) as follows:
+    1. Check your environments: `conda env list`.
+    2. With a prefix: `conda env remove -p {path of your environment prefix}`.
+    3. (Or) With a name: `conda env remove -n {name of your environment}`.
+2. Ensure your base installation of conda has the latest python packages.
+    ```bash
+    conda activate base
+    conda update -n base python -c conda-forge
+    ```
+    > `conda update -n base` will Update the `base` environment in your machine with the latest version of `python` via the `-c conda-forge` channel.
+3. Install ra2ce development environment in your local checkout.
+    ```bash
+    cd {your ra2ce checkout dir}
+    conda env create -f .config/environment.yml -p .env
+    ```
+4. Install ra2ce package.
+    ```bash
+    poetry install
+    ```
