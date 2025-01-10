@@ -71,9 +71,11 @@ Please contact any of our maintainers if either of the options do not work as ex
 
 ### Using docker
 
-1. Download, install and configure [docker desktop]([https://www.docker.com/products/docker-desktop/).
+> [!IMPORTANT] In compliance with Deltares open source policy, we will be using [podman desktop](https://podman-desktop.io) instead of [Docker desktop].
 
-2. Run docker desktop in the background.
+1. Download, install and configure podman desktop.(Check the [podman appendix](#install-podman)).
+
+2. Run podman desktop in the background.
 
 3. Install the docker image in any of these ways:
     1. Building and running the image yourself.
@@ -107,7 +109,7 @@ To successfully run the `.devcontainer` please ensure you meet the following cri
 
 - VSCode installed in your system. [Download link](https://code.visualstudio.com/).
   - Dev Containers plugin. [Installation link](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-- Docker desktop installed in your system. [Download link](https://www.docker.com/products/docker-desktop/).
+- Podman desktop installed in your system. (Check the [podman appendix](#install-podman)).
   - Start the application and follow the initial configuration steps.
 - (Optional) A Git credentials manager. 
     - We recommend GitHub desktop ([Download link](https://desktop.github.com/download/)).
@@ -122,7 +124,7 @@ _This section assumes the previous requirements are met_
 Most of these steps can be followed in the [official vscode documentation](https://code.visualstudio.com/docs/devcontainers/containers) as well.
 
 1. Checkout in a local directory the koswat repository, for instance `D:\repos\koswat`.
-2. Start the docker desktop engine.
+2. Start the podman desktop engine.
 3. Start VSCode (as `admin` if possible) and open the `D:\repos\koswat` directory.
     - This will be our `workspace` now.
 4. Press `F1` a command line will appear.
@@ -185,3 +187,8 @@ Installation steps for miniforge (for Windows) if no `conda` or `miniforge` dist
     ```bash
     poetry install
     ```
+
+## Install Podman
+
+TODO (sorry 😄 )
+- [podman desktop]([https://podman-desktop.io/downloads/windows/)
