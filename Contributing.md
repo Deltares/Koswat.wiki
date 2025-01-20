@@ -30,7 +30,7 @@ In order to contribute to the code you will most likely have to set up your own 
 
     > Note, this will not install `Poetry`, which is required to properly maintain the interdependencies of `Koswat` tool.
 
-3. You should now be able to run and debug your woking copy of Koswat.
+3. You should now be able to run and debug your working copy of Koswat.
 
 ## Using a conda distribution
 
@@ -178,15 +178,6 @@ Installation steps for miniforge (for Windows) if no `conda` or `miniforge` dist
     conda update -n base python -c conda-forge
     ```
     > `conda update -n base` will Update the `base` environment in your machine with the latest version of `python` via the `-c conda-forge` channel.
-3. Install ra2ce development environment in your local checkout.
-    ```bash
-    cd {your ra2ce checkout dir}
-    conda env create -f .config/environment.yml -p .env
-    ```
-4. Install ra2ce package.
-    ```bash
-    poetry install
-    ```
 
 ## Install Podman
 
