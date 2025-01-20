@@ -12,7 +12,8 @@ In order to contribute to the code you will most likely have to set up your own 
 
 ## Using a python distribution
 
-[!warning] We recommend developing using a [conda environment](#using-a-conda-distribution) or a [.devcontainer](#using-docker-devcontainer), proceed at your own risk.
+> [!warning] 
+>We recommend developing using a [conda environment](#using-a-conda-distribution) or a [.devcontainer](#using-docker-devcontainer), proceed at your own risk.
 
 1. Checkout the code from github in a directory of your choice. You can either do this by downloading the source zip or (better) using git, for instance:
     ```bash
